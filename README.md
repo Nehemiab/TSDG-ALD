@@ -2,7 +2,7 @@
 
 
 ## Contents of this repository
-* Source code and datasets.
+* Source `code` and `datasets`.
 * Pipelines about how to run and get results.
 
 
