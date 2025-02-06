@@ -13,7 +13,7 @@ torch.set_num_threads(2)
 
 '''
 e.g., 
-srun -p gpu --time=36:00:00 --gres=gpu:1  --mem=10G python adapt_main.py stock_vol DLinear_latti.csv DLinear_latti repeat 0 '' sample
+srun -p gpu --time=36:00:00 --gres=gpu:1 --mem=10G python adapt_main.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 '' sample
 
 '''
 
@@ -87,7 +87,7 @@ if algorithm.startswith(('DLinear','autoformer')):
     moving_avg = int(best_param['moving_avg'].values[0])
 
 
-if algorithm.endswith(('cvae','latti')):
+if algorithm.endswith(('cvae','ald')):
     beta = float(best_param['beta'].values[0])
     alpha = float(best_param['alpha'].values[0])
     moving_avg = int(best_param['moving_avg'].values[0])
@@ -116,7 +116,7 @@ while seed_i < 5:
     if algorithm.startswith(('DLinear','autoformer')):
         filename += f"_ma{moving_avg}"
 
-    if algorithm.endswith(('cvae','latti')):
+    if algorithm.endswith(('cvae','ald')):
         if algorithm.startswith('autoformer'):
             filename += f"_beta{beta}_al{alpha}"
         else:

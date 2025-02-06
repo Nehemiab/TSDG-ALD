@@ -7,9 +7,7 @@ import os
 '''
 e.g., 
 python gen_random_hyperparam_settings.py stock_vol DLinear 40
-python gen_random_hyperparam_settings.py stock_vol DLinear_latti 40
-
-
+python gen_random_hyperparam_settings.py stock_vol DLinear_ald 40
 '''
 
 try:
@@ -82,7 +80,7 @@ elif algorithm.startswith('deepar'):
         test_params = "[test_set.d_lag, test_set.d_cov, test_set.dim_output, d_hidden, dropout, N, gamma, loss_dis, reg]"
         training_params = "[training_set.d_lag, training_set.d_cov, training_set.dim_output, d_hidden, dropout, N, gamma, loss_dis, reg]"
 
-    elif algorithm.endswith('latti'): 
+    elif algorithm.endswith('ald'): 
         hyperparameters_new = {
             'moving_avg': [5, 9, 13, 17],
             'beta': [10.0, 5.0, 1.0],
@@ -115,7 +113,7 @@ elif algorithm.startswith('wavenet'):
         hyperparameters.update(hyperparameters_new)
         test_params = "[test_set.d_lag, test_set.d_cov, test_set.dim_output, d_hidden, dropout, N, kernel_size, gamma, loss_dis, reg]"
         training_params = "[training_set.d_lag, training_set.d_cov, training_set.dim_output, d_hidden, dropout, N, kernel_size, gamma, loss_dis, reg]"
-    elif algorithm.endswith('latti'): 
+    elif algorithm.endswith('ald'): 
         hyperparameters_new = {
             'moving_avg': [5, 9, 13, 17],
             'beta': [10.0, 5.0, 1.0],
@@ -150,7 +148,7 @@ elif algorithm.startswith('DLinear'):
             'meta_lr': [0.0005, 0.005, 0.05],
         }
         hyperparameters.update(hyperparameters_new)
-    elif algorithm.endswith(('latti')): 
+    elif algorithm.endswith(('ald')): 
         hyperparameters_new = {
             'd_hidden': [32, 64],  
             'moving_avg': [5, 9, 13, 17],

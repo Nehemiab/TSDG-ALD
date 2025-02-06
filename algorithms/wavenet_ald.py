@@ -2,16 +2,15 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch.distributions import Normal
-from sparsemax import Sparsemax
 from .modules import *
+ 
 
-
-class deepar_latti(nn.Module):
-    def __init__(self, d_lag, d_cov, d_output, d_hidden, dropout, N, seq_len, moving_avg, beta, alpha, num_domains):
+class wavenet_ald(nn.Module):
+    def __init__(self, d_lag, d_cov, d_output, d_hidden, dropout, N, kernel_size, seq_len, moving_avg, beta, alpha, num_domains):
         super().__init__()
         self.seq_len = seq_len
         self.moving_avg = moving_avg
-        d_input = d_lag + d_cov 
+        d_input = d_lag + d_cov  
         self.d_hidden = d_hidden
         d_latent = d_hidden
         self.beta = beta
@@ -21,13 +20,15 @@ class deepar_latti(nn.Module):
         self.decompsition = series_decomp(self.moving_avg)
 
         self.vae_encoder_seasonal = vae_encoder(1, d_hidden, d_latent, dropout, seq_len)
-        self.vae_encoder_trend = vae_encoder(1, d_hidden, d_latent, dropout, seq_len)
-        self.z_in_layer = nn.Linear(self.d_hidden + seq_len*d_input, seq_len*d_input)
+        self.z_in_layer = nn.Linear(d_latent+seq_len*d_input, seq_len*d_input)
         self.vae_decoder_seasonal = cvae_decoder(d_latent, d_hidden, 1, seq_len, num_domains)
+
+        self.vae_encoder_trend = vae_encoder(1, d_hidden, d_latent, dropout, seq_len)
         self.vae_decoder_trend = cvae_decoder(d_latent, d_hidden, 1, seq_len, num_domains)
+
         self.w_trend = nn.Parameter(torch.ones(1))
 
-        self.decoder = deepar_decoder(d_input, d_output, d_hidden, dropout, N)
+        self.decoder = wavenet_decoder(d_input, d_output, d_hidden, N, kernel_size)
         self.mse = nn.MSELoss(reduction='sum')
 
         
@@ -72,7 +73,6 @@ class deepar_latti(nn.Module):
 
         # print(f"stdev={stdev.shape} X_lag={X_lag.shape}")
         seasonal_init, trend_init = self.decompsition(X_lag_batch_first)
-        # print(f"X_lag_batch_first={X_lag_batch_first.shape}, seasonal_init={seasonal_init.shape}, trend_init={trend_init.shape}, X_cov={X_cov.shape}")
         if padding == 'zero':
             seq_len = seq_len + d_outputseqlen
             device = X_lag_batch_first.device
@@ -83,13 +83,13 @@ class deepar_latti(nn.Module):
             X_lag = X_lag_batch_first.permute(1,0,2).contiguous()
             zero_padding = torch.zeros_like(X_cov[:d_outputseqlen]).to(device)
             X_cov = torch.cat((zero_padding,X_cov),dim=0)
-
         if adapt_part == '':
             z_seasonal, logvar_seasonal, mu_seasonal = self.vae_encoder_seasonal(seasonal_init)
             z_trend, logvar_trend, mu_trend = self.vae_encoder_trend(trend_init)
+
             w_trend = torch.sigmoid(self.w_trend)
             z = w_trend * z_trend + (1 - w_trend) * z_seasonal
-            # print(f'X_lag={X_lag.shape}  X_cov[:seq_len]={X_cov[:seq_len].shape}')
+        
             inputs = torch.cat((X_lag, X_cov[:seq_len]), dim=-1)
             inputs = inputs.permute(1,0,2).contiguous()  
             inputs_w_z = self.z_in_layer(torch.cat((inputs.view(batch_size,-1), z), dim=-1))
@@ -119,7 +119,6 @@ class deepar_latti(nn.Module):
             loc, scale = self.decoder(inputs.permute(1,0,2).contiguous(), d_outputseqlen)
         loc = loc * stdev 
         loc = loc + means 
-
         return loc, scale, None
     
  

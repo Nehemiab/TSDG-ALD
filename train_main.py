@@ -14,7 +14,7 @@ torch.set_num_threads(2)
 '''
 e.g., 
 srun -p gpu --time=36:00:00 --gres=gpu:1  --mem=10G python train_main.py stock_vol DLinear.csv DLinear
-srun -p gpu --time=36:00:00 --gres=gpu:1  --mem=10G python train_main.py stock_vol DLinear_latti.csv DLinear_latti
+srun -p gpu --time=36:00:00 --gres=gpu:1  --mem=10G python train_main.py stock_vol DLinear_ald.csv DLinear_ald
 
 '''
 
@@ -98,7 +98,7 @@ while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
         meta_lr = float(table.loc[idx, 'meta_lr'])
         pretrain_epochs = 20
 
-    if algorithm.endswith(('latti')):
+    if algorithm.endswith(('ald')):
         beta = float(table.loc[idx, 'beta'])
         alpha = float(table.loc[idx, 'alpha'])
         seq_len = dim_inputseqlen
@@ -139,7 +139,7 @@ while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
     if algorithm.endswith('fish'):
         filename += f"_mlr{meta_lr}"
 
-    if algorithm.endswith(('latti','cvae')):
+    if algorithm.endswith(('ald','cvae')):
         if algorithm.startswith('autoformer'):
             filename += f"_beta{beta}_al{alpha}"
         else:
@@ -190,7 +190,7 @@ while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
     loss_validate_best = 1e12
     early_stopping_counter = 0
     best_epoch = 0
-    if algorithm.endswith(('latti')) and '_e2e_' not in algorithm:
+    if algorithm.endswith(('ald')) and '_e2e_' not in algorithm:
         for epoch in range(pretrain_epochs):
             print(f'Pretrain Epoch {epoch + 1}/{pretrain_epochs}')
             model, loss_train[epoch], _, _, _, _ = loop_latent_pretrain(model, training_set, optimizer, batch_size, id_samples_train, train=True, metrics=True, scaling=scaling)    

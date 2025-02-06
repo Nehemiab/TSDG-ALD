@@ -209,7 +209,7 @@ while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
     loss_validate_best = 1e12
     early_stopping_counter = 0
     best_epoch = 0
-    if algorithm.endswith(('latti')) and '_e2e_' not in algorithm:
+    if algorithm.endswith(('ald')) and '_e2e_' not in algorithm:
         for epoch in range(pretrain_epochs):
             print(f'Pretrain Epoch {epoch + 1}/{pretrain_epochs}')
             model, loss_train[epoch], _, _, _, _ = loop_latent_pretrain(model, training_set, optimizer, batch_size, id_samples_train, train=True, metrics=True, scaling=scaling)    

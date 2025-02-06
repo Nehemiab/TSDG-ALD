@@ -6,7 +6,7 @@ from torch.distributions import Normal
 from .modules import *
 from .DLinear import DLinear
 
-class DLinear_latti(nn.Module):
+class DLinear_ald(nn.Module):
     def __init__(self, d_lag, d_cov, d_output, d_hidden, dropout, N, seq_len, pred_len, moving_avg, beta, alpha, num_domains):
         super().__init__()
         self.seq_len = seq_len

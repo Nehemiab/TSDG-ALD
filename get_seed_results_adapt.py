@@ -6,7 +6,7 @@ from lib.utils import *
 
 '''
 E.g.: 
-python get_seed_results_adapt.py stock_vol DLinear_latti.csv DLinear_latti repeat 0 '' sample
+python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 '' sample
 
 '''
 try:
@@ -40,7 +40,7 @@ if not algorithm.startswith(('deepar','DLinear')):
 if algorithm.startswith(('DLinear','autoformer')):
     moving_avg = int(best_param['moving_avg'].values[0])
 
-if algorithm.endswith(('cvae','latti')):
+if algorithm.endswith(('ald')):
     beta = float(best_param['beta'].values[0])
     alpha = float(best_param['alpha'].values[0])
     moving_avg = int(best_param['moving_avg'].values[0])
@@ -65,7 +65,7 @@ for i in range(5):
         filename_test += f"_ma{moving_avg}"
 
 
-    if algorithm.endswith(('cvae','latti')):
+    if algorithm.endswith(('ald')):
         if algorithm.startswith('autoformer'):
             filename_test += f"_beta{beta}_al{alpha}"
         else:

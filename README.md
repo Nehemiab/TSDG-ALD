@@ -1,5 +1,4 @@
-# Latti
-LAtent decomposiTion wiTh adaptIve inference for time series forecasting (Latti)
+# AdaptIve Latent DecomposiTion for domain generalization in time series forecasting (ALD)
 
 
 ## Contents of this repository
@@ -17,7 +16,7 @@ The code has been successfully tested in the following environment:
 
 ## Folder structure
 ```sh
-- latti
+- ald
     - algorithms/ # model python files
 	- data/ # dataset folders
 		- kaggle_favorita
@@ -33,31 +32,31 @@ The code has been successfully tested in the following environment:
 ### Prepare your code
 Clone this repo:
 ```bash
-git clone https://github.com/xxx/TSDG-latti
-cd TSDG-latti
+git clone https://github.com/xxx/TSDG-ald
+cd TSDG-ald
 ```
 ***
 In the following examples, We use `DLinear` as the time series backbone and use the `stock_vol` dataset
 
 ### Generate random hyperparameter setups
 ```
-python gen_random_hyperparam_settings.py stock_vol DLinear_latti 40
+python gen_random_hyperparam_settings.py stock_vol DLinear_ald 40
 ```
 
 ### Training
 ```
-srun -p gpu --time=12:00:00 --gres=gpu:1  --mem=10G python train_main.py stock_vol DLinear_latti.csv DLinear_latti
+srun -p gpu --time=12:00:00 --gres=gpu:1  --mem=10G python train_main.py stock_vol DLinear_ald.csv DLinear_ald
 ```
 * Run the above code 2 times to get results under 5 random seeds.
 
 ### Adaptive inference
 ```
-srun -p gpu --time=12:00:00 --gres=gpu:1 --mem=10G python adapt_main.py stock_vol DLinear_latti.csv DLinear_latti repeat 0 '' sample
+srun -p gpu --time=12:00:00 --gres=gpu:1 --mem=10G python adapt_main.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 '' sample
 ```
  
 ### Read results
 ```
-python get_seed_results_adapt.py stock_vol DLinear_latti.csv DLinear_latti repeat 0 '' sample
+python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 '' sample
 ```
 
 <!---

@@ -7,7 +7,7 @@ from lib.utils import *
 '''
 E.g.: 
 python get_seed_results_baseline.py stock_vol DLinear.csv DLinear
-python get_seed_results_baseline.py stock_vol DLinear_latti.csv DLinear_latti
+python get_seed_results_baseline.py stock_vol DLinear_ald.csv DLinear_ald
 
 '''
 try:
@@ -32,21 +32,15 @@ batch_size = int(best_param['batch_size'].values[0])
 dropout = best_param['dropout'].values[0]
 N = int(best_param['N'].values[0])
 
-if not algorithm.startswith(('deepar','ar','DLinear','gpt','autoformer','timellm','FEDformer','last')) and algorithm not in ['adarnn','vrnn','unitime']:
+if not algorithm.startswith(('deepar','DLinear','gpt','autoformer','timellm','FEDformer','last')):
     kernel_size = int(best_param['kernel_size'].values[0])
 
 if algorithm.startswith(('DLinear','autoformer','FEDformer')):
-    # seq_len = dim_inputseqlen
-    # pred_len = dim_outputseqlen
     moving_avg = int(best_param['moving_avg'].values[0])
 
 if algorithm.startswith(('gpt','timellm')):
     patch_size = int(best_param['patch_size'].values[0])
     stride = int(best_param['stride'].values[0])
-
-if algorithm.endswith('mmd'):
-    gamma = float(best_param['gamma'].values[0])
-    mmd_type = str(best_param['mmd'].values[0])
 
 if algorithm.endswith('cedar'):
     gamma = float(best_param['gamma'].values[0])
@@ -59,15 +53,8 @@ if algorithm.endswith('fish'):
 if algorithm.endswith('mldg'):
     mldg_beta = float(best_param['mldg_beta'].values[0])
 
-if algorithm.endswith('ende'):
-    gamma = float(best_param['gamma'].values[0])
-    beta = float(best_param['beta'].values[0])
 
-if algorithm.endswith('bvae'):
-    beta = float(best_param['beta'].values[0])
-    alpha = float(best_param['alpha'].values[0])
-
-if algorithm.endswith(('cvae','latti')):
+if algorithm.endswith(('ald')):
     beta = float(best_param['beta'].values[0])
     alpha = float(best_param['alpha'].values[0])
     moving_avg = int(best_param['moving_avg'].values[0])
@@ -83,7 +70,7 @@ else:
 for i in range(5):
     seed = i
     filename_test = f"{experiment_dir}/{algorithm}/{algorithm}_seed{seed}_hid{d_hidden}_lr{learning_rate}_bs{batch_size}_dp{dropout}_N{N}"
-    if not algorithm.startswith(('deepar','ar','DLinear','gpt','autoformer','timellm','FEDformer','last')) and algorithm not in ['adarnn','vrnn','unitime']:
+    if not algorithm.startswith(('deepar','DLinear','gpt','autoformer','timellm','FEDformer','last')):
         filename_test += f"_knl{kernel_size}"
 
     if algorithm.startswith(('DLinear','autoformer','FEDformer')):
@@ -95,9 +82,6 @@ for i in range(5):
     if algorithm.startswith(('gpt','timellm')):
         filename_test += f"_ps{patch_size}_s{stride}"
 
-    if algorithm.endswith('mmd'):
-        filename_test += f"_gm{gamma}_mmd{mmd_type}"
-
 
     if algorithm.endswith('fish'):
         filename_test += f"_mlr{meta_lr}"
@@ -105,13 +89,7 @@ for i in range(5):
     if algorithm.endswith('mldg'):
         filename_test += f"_mlb{mldg_beta}"
     
-    if algorithm.endswith('ende'):
-        filename_test += f"_gm{gamma}_beta{beta}"
-    
-    if algorithm.endswith('bvae'):
-        filename_test += f"_beta{beta}_al{alpha}"
-
-    if algorithm.endswith(('cvae','latti')):
+    if algorithm.endswith(('ald')):
         if algorithm.startswith('autoformer'):
             filename_test += f"_beta{beta}_al{alpha}"
         else:
