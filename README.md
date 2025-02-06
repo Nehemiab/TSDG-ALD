@@ -60,10 +60,12 @@ srun -p gpu --time=12:00:00 --gres=gpu:1 --mem=10G python adapt_main.py stock_vo
 python get_seed_results_adapt.py stock_vol DLinear_latti.csv DLinear_latti repeat 0 '' sample
 ```
 
-
+<!---
 ## Cite
 Please cite our paper if you find this code useful for your research:
 
 ```
 
 ```
+-->
+
