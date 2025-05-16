@@ -32,8 +32,8 @@ The code has been successfully tested in the following environment:
 ### Prepare your code
 Clone this repo:
 ```bash
-git clone https://github.com/xxx/TSDG-ald
-cd TSDG-ald
+git clone https://github.com/xxx/TSDG-ALD
+cd TSDG-ALD
 ```
 ***
 In the following examples, We use `DLinear` as the time series backbone and use the `stock_vol` dataset
