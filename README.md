@@ -61,10 +61,10 @@ python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 
 
 ## More Visualizations
 ### Sec 5.4.6 Decomposed latent variables analysis
-![<a href="/figures/fig1.png"></a>](/figures/fig1.png)
+![figures/fig1.png](/figures/fig1.png)
 
 ### Sec 5.4.4 Probabilistic forecasting visualization
-![<a href="/figures/fig2.png"></a>](/figures/fig2.png)
+![figures/fig2.png](/figures/fig2.png)
 
 <!---
 ## Cite
