@@ -62,6 +62,7 @@ python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 
 ## More Visualizations
 ### Sec 5.4.6 Decomposed latent variables analysis.
 [t-SNE visualization decomposed latent variables on different individual domains](https://github.com/user-attachments/files/20243530/fig8.pdf)
+![image](https://github.com/user-attachments/assets/879d7a2f-c9f5-40be-8a4c-a117349c31e6)
 
 ### Sec 5.4.4 Probabilistic forecasting visualization
 [Forecasting visualizations on different datasets](https://github.com/user-attachments/files/20243541/fig9-12.pdf)
