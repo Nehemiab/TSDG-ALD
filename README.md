@@ -1,4 +1,4 @@
-# AdaptIve Latent DecomposiTion for domain generalization in time series forecasting (ALD)
+# Adaptive Latent Decomposition for domain generalization in time series forecasting (ALD)
 
 
 ## Contents of this repository
