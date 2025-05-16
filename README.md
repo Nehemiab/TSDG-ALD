@@ -66,6 +66,7 @@ python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 
 
 ### Sec 5.4.4 Probabilistic forecasting visualization
 [Forecasting visualizations on different datasets](https://github.com/user-attachments/files/20243541/fig9-12.pdf)
+![fig9-12 (1)-1](https://github.com/user-attachments/assets/4d51085c-871a-4c3a-b0cc-df34f5280c69)
 
 <!---
 ## Cite
