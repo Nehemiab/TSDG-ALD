@@ -122,6 +122,9 @@ class realworld_data(torchdata.Dataset):
         elif self.name == 'web':
             self.train_maxdate = '2016-04-15'  
             self.validate_maxdate = '2016-07-01'  
+        elif self.name == 'exchange':
+            self.train_maxdate = '2001-12-31'  
+            self.validate_maxdate = '2003-12-31' 
         self.seed = seed
         self.links = None
         self.train_doms = None
@@ -180,13 +183,11 @@ class realworld_data(torchdata.Dataset):
             df_X = df[['project','DayOfWeek_sin','DayOfWeek_cos','Month_sin','Month_cos','value_lagged']] 
             # df_X = df[['project','value_lagged']] 
             domain_name = 'project'
-            
-        # elif self.dataset_filename.endswith('1d_a3'):
-        #     df_Y = df[['value']] / 1e7 
-        #     df['value_lagged'] = df[['value_lagged']] /1e7
-        #     df_X = df[['access','value_lagged']] 
-        #     domain_name = 'access'
-
+        elif self.name == 'exchange':
+            df_Y = df[['value']]
+            # df['value_lagged'] = df[['value_lagged']]
+            df_X = df[['domain','DayOfWeek_sin','DayOfWeek_cos','Month_sin','Month_cos','value_lagged']] 
+            domain_name = 'domain'
         self.d_cov = len(df_X.columns)-2
 
         if self.name == 'power':
