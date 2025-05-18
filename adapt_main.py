@@ -58,6 +58,10 @@ elif dataset_name in ['web','web_plat']:
     dim_inputseqlen = 90
     dim_outputseqlen = 30
     dim_maxseqlen = dim_inputseqlen + dim_outputseqlen * 2  
+elif dataset_name == 'exchange':
+    dim_inputseqlen = 120
+    dim_outputseqlen = 30
+    dim_maxseqlen = dim_inputseqlen + dim_outputseqlen * 2 
 else:
     dim_inputseqlen = 30
     dim_outputseqlen = 7
