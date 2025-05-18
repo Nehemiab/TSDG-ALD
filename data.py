@@ -42,6 +42,10 @@ class timeseries_dataset():
             filename = '1d_a3'
             folder = 'web_traffic'
             key = 'web'
+        elif self.name == 'exchange': 
+            filename = 'day_8domain'
+            folder = 'exchange'
+            key = 'exchange'
         output = realworld_data(self.dim_inputseqlen, self.dim_outputseqlen, mode, self.name, seed=self.seed, filename=filename, folder=folder, key=key, train_ratio=self.train_ratio)
         return output
 
