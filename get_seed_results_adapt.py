@@ -6,7 +6,7 @@ from lib.utils import *
 
 '''
 E.g.: 
-python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 '' sample
+python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat '' sample
 
 '''
 try:
