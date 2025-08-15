@@ -13,7 +13,7 @@ torch.set_num_threads(2)
 
 '''
 e.g., 
-srun -p gpu --time=36:00:00 --gres=gpu:1 --mem=10G python adapt_main.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 '' sample
+srun -p gpu --time=36:00:00 --gres=gpu:1 --mem=10G python adapt_main.py stock_vol DLinear_ald.csv DLinear_ald repeat '' sample
 
 '''
 
