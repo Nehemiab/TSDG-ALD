@@ -59,12 +59,6 @@ srun -p gpu --time=12:00:00 --gres=gpu:1 --mem=10G python adapt_main.py stock_vo
 python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 '' sample
 ```
 
-## More Visualizations
-### Sec 5.4.6 Decomposed latent variables analysis
-![figures/fig1.png](/figures/fig1.png)
-
-### Sec 5.4.4 Probabilistic forecasting visualization
-![figures/fig2.png](/figures/fig2.png)
 
 <!---
 ## Cite
