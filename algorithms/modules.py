@@ -47,7 +47,57 @@ class series_decomp(nn.Module):
         moving_mean = self.moving_avg(x)
         res = x - moving_mean
         return res, moving_mean
- 
+
+
+class DiscreteAdaptiveMovingAvg(nn.Module):
+    def __init__(self, input_dim):
+        super(DiscreteAdaptiveMovingAvg, self).__init__()
+        
+        self.potential_kernels = [5, 9, 13, 17]
+        
+        self.avg_blocks = nn.ModuleList([
+            moving_avg(kernel_size=k, stride=1) for k in self.potential_kernels
+        ])
+        
+        self.predictor = nn.Sequential(
+            nn.Conv1d(input_dim, 16, kernel_size=3, padding=1),
+            nn.ReLU(),
+            nn.AdaptiveAvgPool1d(1),
+            nn.Flatten(),
+            nn.Linear(16, len(self.potential_kernels))
+        )
+        self.gumbel_tau = 1.0
+
+    def forward(self, x):
+        # x shape: [batch, seq_len, input_dim]
+        x_permuted = x.permute(0, 2, 1)
+        logits = self.predictor(x_permuted)
+        if self.training:
+            choices = F.gumbel_softmax(logits, tau=self.gumbel_tau, hard=False, dim=1)
+            outputs = torch.stack([avg_block(x) for avg_block in self.avg_blocks], dim=1)
+            choices = choices.unsqueeze(2).unsqueeze(3) #[batch, num_kernels, 1, 1]
+            chosen_output = (outputs * choices).sum(dim=1)
+        else:
+            choice_indices = torch.argmax(logits, dim=1)
+            chosen_output = torch.zeros_like(x)
+            for i, idx in enumerate(choice_indices):
+                chosen_output[i] = self.avg_blocks[idx](x[i].unsqueeze(0)).squeeze(0)
+        return chosen_output
+        
+class series_decomp_adaptive(nn.Module):
+    """
+    Series decomposition block with an adaptive moving average.
+    """
+    def __init__(self, input_dim):
+        super(series_decomp_adaptive, self).__init__()
+        self.adaptive_moving_avg = DiscreteAdaptiveMovingAvg(input_dim=input_dim)
+         
+    def forward(self, x):
+        # x is the raw input sequence: [batch_size, seq_len, input_dim]
+        moving_mean = self.adaptive_moving_avg(x)
+        res = x - moving_mean
+        return res, moving_mean
+    
  
 def contains_nan(tensor):
     return torch.isnan(tensor).any().item()
