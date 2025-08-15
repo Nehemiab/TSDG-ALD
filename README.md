@@ -51,12 +51,12 @@ srun -p gpu --time=12:00:00 --gres=gpu:1  --mem=10G python train_main.py stock_v
 
 ### Adaptive inference
 ```
-srun -p gpu --time=12:00:00 --gres=gpu:1 --mem=10G python adapt_main.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 '' sample
+srun -p gpu --time=12:00:00 --gres=gpu:1 --mem=10G python adapt_main.py stock_vol DLinear_ald.csv DLinear_ald repeat '' sample
 ```
  
 ### Read results
 ```
-python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat 0 '' sample
+python get_seed_results_adapt.py stock_vol DLinear_ald.csv DLinear_ald repeat '' sample
 ```
 
 
