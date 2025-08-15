@@ -18,7 +18,8 @@ class deepar_ald(nn.Module):
         self.alpha = alpha
         self.num_domains = num_domains # training domains
 
-        self.decompsition = series_decomp(self.moving_avg)
+        # self.decompsition = series_decomp(self.moving_avg)
+        self.decompsition = series_decomp_adaptive(d_lag)
 
         self.vae_encoder_seasonal = vae_encoder(1, d_hidden, d_latent, dropout, seq_len)
         self.vae_encoder_trend = vae_encoder(1, d_hidden, d_latent, dropout, seq_len)
