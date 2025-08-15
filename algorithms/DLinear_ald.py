@@ -19,7 +19,9 @@ class DLinear_ald(nn.Module):
         self.alpha = alpha
         d_latent = d_hidden
         self.num_domains = num_domains # training domains
-        self.decompsition = series_decomp(self.moving_avg)
+        # self.decompsition = series_decomp(self.moving_avg)
+        self.decompsition = series_decomp_adaptive(d_lag)
+
         d_latent = d_hidden
         self.vae_encoder_seasonal = vae_encoder(d_input, d_hidden, d_latent, dropout, seq_len)
         self.z_in_layer = nn.Linear(self.d_hidden+seq_len*d_input, seq_len*d_input)
