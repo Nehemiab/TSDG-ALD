@@ -17,7 +17,8 @@ class wavenet_ald(nn.Module):
         self.alpha = alpha
         self.num_domains = num_domains # training domains
 
-        self.decompsition = series_decomp(self.moving_avg)
+        # self.decompsition = series_decomp(self.moving_avg)
+        self.decompsition = series_decomp_adaptive(d_lag)
 
         self.vae_encoder_seasonal = vae_encoder(1, d_hidden, d_latent, dropout, seq_len)
         self.z_in_layer = nn.Linear(d_latent+seq_len*d_input, seq_len*d_input)
