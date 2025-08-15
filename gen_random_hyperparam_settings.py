@@ -115,9 +115,9 @@ elif algorithm.startswith('wavenet'):
         training_params = "[training_set.d_lag, training_set.d_cov, training_set.dim_output, d_hidden, dropout, N, kernel_size, gamma, loss_dis, reg]"
     elif algorithm.endswith('ald'): 
         hyperparameters_new = {
-            'moving_avg': [5, 9, 13, 17],
+            'moving_avg': [5],  # not used, adaptively selected
             'beta': [10.0, 5.0, 1.0],
-            'alpha': [1.0, 0.1, 0.01]
+            'alpha': [1.0] # not used, dynamically learned
         }
         hyperparameters.update(hyperparameters_new)
         test_params = "[test_set.d_lag, test_set.d_cov, test_set.dim_output, d_hidden, dropout, N, kernel_size, seq_len, moving_avg, beta, alpha, num_domains]"
@@ -151,9 +151,9 @@ elif algorithm.startswith('DLinear'):
     elif algorithm.endswith(('ald')): 
         hyperparameters_new = {
             'd_hidden': [32, 64],  
-            'moving_avg': [5, 9, 13, 17],
+            'moving_avg': [5],  # not used, adaptively selected
             'beta': [10.0, 5.0, 1.0],
-            'alpha': [1.0, 0.1, 0.01]
+            'alpha': [1.0] # not used, dynamically learned
         }
         hyperparameters.update(hyperparameters_new)
         test_params = "[test_set.d_lag, test_set.d_cov, test_set.dim_output, d_hidden, dropout, N, seq_len, pred_len, moving_avg, beta, alpha, num_domains]"
