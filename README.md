@@ -13,6 +13,9 @@ The code has been successfully tested in the following environment:
 * CUDA 11.8
 * Numpy 1.24.1
 * Pandas 2.2.1
+* tables
+* transformers
+* einops
 
 ## Folder structure
 ```sh
