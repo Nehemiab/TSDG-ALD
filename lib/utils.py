@@ -58,17 +58,21 @@ def instantiate_model(algorithm):
 
 # Read experiment csv
 def read_table(filename):
+    table = None
+    last_error = None
     for x in range(0, 10):
+        error = None
         try:
             table = pd.read_csv(filename, sep=';')
-            error = None
         except Exception as error:
-            pass
+            last_error = error
         
         if error:
             time.sleep(5)
         else:
             break
+    if table is None:
+        raise last_error
     return table
 
 
@@ -112,4 +116,3 @@ def fish_step(meta_weights, inner_weights, meta_lr):
     meta_weights, weights = ParamDict(meta_weights), ParamDict(inner_weights)
     meta_weights += meta_lr * sum([weights - meta_weights], 0 * meta_weights)
     return meta_weights
-
