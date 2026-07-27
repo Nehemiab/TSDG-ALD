@@ -10,6 +10,7 @@ experiments/
 figures/datasets/
 data/xjtu_sy/
 data/V8.0_*/
+data/bearing_cache/
 
 # Distribution / packaging
 .Python

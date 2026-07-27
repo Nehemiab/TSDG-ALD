@@ -42,7 +42,11 @@ os.makedirs("experiments", exist_ok=True)
 experiment_dir = 'experiments/'+dataset_name
 os.makedirs(f"{experiment_dir}/{algorithm}", exist_ok=True) 
 
-if dataset_name.startswith(('favorita','stock')):
+if dataset_name.startswith(('xjtu', 'v8')):
+    dim_inputseqlen = 32
+    dim_outputseqlen = 10
+    dim_maxseqlen = dim_inputseqlen + dim_outputseqlen * 2
+elif dataset_name.startswith(('favorita','stock')):
     dim_inputseqlen = 60
     dim_outputseqlen = 14
     dim_maxseqlen = dim_inputseqlen + dim_outputseqlen * 2

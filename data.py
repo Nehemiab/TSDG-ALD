@@ -3,6 +3,7 @@ import random
 import torch
 import torch.utils.data as torchdata
 import pandas as pd
+from bearing_data import BearingRULDataset
 
 
 class timeseries_dataset():
@@ -14,6 +15,9 @@ class timeseries_dataset():
         self.train_ratio = train_ratio
         
     def load(self, mode):
+        if self.name in ['xjtu_rul', 'v8_rul', 'xjtu_rms', 'v8_rms', 'xjtu_rms_norm', 'v8_rms_norm']:
+            return BearingRULDataset(self.name, self.dim_inputseqlen, self.dim_outputseqlen, mode)
+
         if self.name == 'favorita_family':
             filename = 'y15_s0_family26'
             folder = 'kaggle_favorita'
