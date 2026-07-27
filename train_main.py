@@ -81,6 +81,7 @@ max_seed = 0 # check if we should train under more seeds or stop
 while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
     idx = table[table['in_progress'] == -1].isnull()['score'].idxmax()
     algorithm = table.loc[idx, 'algorithm']
+    is_ald_algorithm = algorithm.endswith(('ald')) or algorithm.startswith('Chronos_ald')
     learning_rate = table.loc[idx, 'learning_rate']
     batch_size = int(table.loc[idx, 'batch_size'])
     d_hidden = int(table.loc[idx, 'd_hidden'])
@@ -88,7 +89,7 @@ while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
     seq_len = dim_inputseqlen + dim_outputseqlen # not used
     pred_len = dim_outputseqlen  
 
-    if not algorithm.startswith(('deepar','DLinear','autoformer','FEDformer')) and algorithm not in ['adarnn','vrnn']:
+    if not algorithm.startswith(('deepar','DLinear','autoformer','FEDformer','Chronos')) and algorithm not in ['adarnn','vrnn']:
         kernel_size = int(table.loc[idx, 'kernel_size'])
 
     if algorithm.startswith(('DLinear','autoformer','FEDformer')):
@@ -106,7 +107,7 @@ while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
         meta_lr = float(table.loc[idx, 'meta_lr'])
         pretrain_epochs = 20
 
-    if algorithm.endswith(('ald')):
+    if is_ald_algorithm:
         beta = float(table.loc[idx, 'beta'])
         alpha = float(table.loc[idx, 'alpha'])
         seq_len = dim_inputseqlen
@@ -135,7 +136,7 @@ while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
     filename = f"{experiment_dir}/{algorithm}/{algorithm}_seed{seed}_hid{d_hidden}_lr{learning_rate}_bs{batch_size}_dp{dropout}_N{N}"
     os.makedirs(f"{experiment_dir}/{algorithm}", exist_ok=True) 
 
-    if not algorithm.startswith(('deepar','DLinear','autoformer','FEDformer')) and algorithm not in ['adarnn','vrnn']:
+    if not algorithm.startswith(('deepar','DLinear','autoformer','FEDformer','Chronos')) and algorithm not in ['adarnn','vrnn']:
         filename += f"_knl{kernel_size}"
 
     if algorithm.startswith(('DLinear','autoformer','FEDformer')):
@@ -147,7 +148,7 @@ while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
     if algorithm.endswith('fish'):
         filename += f"_mlr{meta_lr}"
 
-    if algorithm.endswith(('ald','cvae')):
+    if is_ald_algorithm or algorithm.endswith(('cvae')):
         if algorithm.startswith('autoformer'):
             filename += f"_beta{beta}_al{alpha}"
         else:
@@ -198,7 +199,7 @@ while table[table['in_progress'] == -1].isnull()['score'].sum() > 0:
     loss_validate_best = 1e12
     early_stopping_counter = 0
     best_epoch = 0
-    if algorithm.endswith(('ald')) and '_e2e_' not in algorithm:
+    if is_ald_algorithm and '_e2e_' not in algorithm:
         for epoch in range(pretrain_epochs):
             print(f'Pretrain Epoch {epoch + 1}/{pretrain_epochs}')
             model, loss_train[epoch], _, _, _, _ = loop_latent_pretrain(model, training_set, optimizer, batch_size, id_samples_train, train=True, metrics=True, scaling=scaling)    

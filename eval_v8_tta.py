@@ -1,5 +1,6 @@
 import argparse
 import copy
+import importlib
 from pathlib import Path
 
 import numpy as np
@@ -15,7 +16,9 @@ from lib.utils import fix_seed
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Evaluate XJTU-trained ALD with online TTA on V8 assets.")
-    parser.add_argument("--checkpoint", required=True, help="Source checkpoint trained on xjtu_rul.")
+    parser.add_argument("--checkpoint", default="", help="Source checkpoint trained on XJTU. Empty when --no-checkpoint is set.")
+    parser.add_argument("--no-checkpoint", action="store_true", help="Initialize the model from its default weights and skip source checkpoint loading.")
+    parser.add_argument("--algorithm", default="DLinear_ald")
     parser.add_argument("--output-dir", default="experiments/v8_rul_tta", help="Directory for per-asset predictions and summaries.")
     parser.add_argument("--seq-len", type=int, default=32)
     parser.add_argument("--pred-len", type=int, default=10)
@@ -36,7 +39,8 @@ def parse_args():
 
 
 def load_model(args, device):
-    model = DLinear_ald(
+    model_cls = getattr(importlib.import_module(f"algorithms.{args.algorithm}"), args.algorithm)
+    model = model_cls(
         1,
         0,
         1,
@@ -50,8 +54,11 @@ def load_model(args, device):
         args.alpha,
         args.source_domains,
     ).to(device)
-    checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
-    model.load_state_dict(checkpoint["model_state_dict"])
+    if not args.no_checkpoint:
+        if not args.checkpoint:
+            raise ValueError("--checkpoint is required unless --no-checkpoint is set")
+        checkpoint = torch.load(args.checkpoint, map_location=device, weights_only=False)
+        model.load_state_dict(checkpoint["model_state_dict"])
     return model
 
 
@@ -89,9 +96,12 @@ def adapt_on_revealed_window(model, optimizer, x_window, y_window, seq_len, pred
     model.train()
     optimizer.zero_grad()
     mean, variance, add_loss = model(X_cov, X_lag, pred_len, Y, domain, "")
-    loss = -Normal(mean, variance).log_prob(Y).mean()
-    if add_loss:
-        loss = loss + add_loss
+    if getattr(model, "use_token_loss", False):
+        loss = add_loss
+    else:
+        loss = -Normal(mean, variance).log_prob(Y).mean()
+        if add_loss:
+            loss = loss + add_loss
     loss.backward()
     optimizer.step()
 

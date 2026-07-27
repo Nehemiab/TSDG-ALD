@@ -153,10 +153,13 @@ def loop_fixed_window(model, data, optimizer, batch_size, id_samples, train, met
         if train:
             optimizer.zero_grad()
             mean, variance, add_loss = model(X_cov, X_lag, dim_outputseqlen, Y, domain) # (#out, #batch, 1), (#out, #batch, 1)
-            distr = Normal(mean, variance) 
-            loss_batch = -distr.log_prob(Y).mean()
-            if add_loss:
-                loss_batch += add_loss
+            distr = Normal(mean, variance)
+            if getattr(model, "use_token_loss", False):
+                loss_batch = add_loss
+            else:
+                loss_batch = -distr.log_prob(Y).mean()
+                if add_loss:
+                    loss_batch += add_loss
             loss_batch.backward()
             optimizer.step()
         else:                        

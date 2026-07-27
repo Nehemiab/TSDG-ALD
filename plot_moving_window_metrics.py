@@ -11,6 +11,8 @@ def parse_args():
     parser.add_argument("--result-dir", required=True)
     parser.add_argument("--bins", type=int, default=100)
     parser.add_argument("--rolling", type=int, default=5)
+    parser.add_argument("--dpi", type=int, default=600)
+    parser.add_argument("--formats", default="png,pdf,svg")
     return parser.parse_args()
 
 
@@ -77,7 +79,22 @@ def main():
     agg = aggregate_by_progress(window_df, args.bins, args.rolling)
     window_df.to_csv(result_dir / "moving_window_metrics.csv", index=False)
     agg.to_csv(result_dir / "moving_window_metrics_by_progress.csv", index=False)
-    plot_metrics(agg, result_dir / "moving_window_metrics.png")
+    fig, axes = plt.subplots(2, 1, figsize=(10, 7), sharex=True)
+    colors = {"no_adapt": "#3B82F6", "adapt": "#EF4444"}
+    labels = {"no_adapt": "No Adapt", "adapt": "Online TTA"}
+    for ax, metric, ylabel in zip(axes, ["mae", "rmse"], ["MAE", "RMSE"]):
+        for mode in ["no_adapt", "adapt"]:
+            mode_df = agg[agg["mode"] == mode]
+            ax.plot(mode_df["progress"], mode_df[metric], label=labels[mode], color=colors[mode], linewidth=2)
+        ax.set_ylabel(ylabel)
+        ax.grid(True, alpha=0.25)
+        ax.legend()
+    axes[-1].set_xlabel("Moving window position in V8 lifecycle")
+    fig.suptitle("Moving-window V8 RMS Forecast Metrics")
+    fig.tight_layout()
+    for fmt in [item.strip().lower() for item in args.formats.split(",") if item.strip()]:
+        fig.savefig(result_dir / f"moving_window_metrics.{fmt}", dpi=args.dpi, bbox_inches="tight")
+    plt.close(fig)
     print(f"Saved moving-window metrics to {result_dir}")
 
 
